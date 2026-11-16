@@ -85,6 +85,7 @@ docs = [
 dev = [
   "poethepoet (>=0.42)",
   "tox (>=4.50)",
+  "tox-uv-bare (>=1.32)",
   { include-group = "lint" },
   { include-group = "typing" },
   { include-group = "test" },

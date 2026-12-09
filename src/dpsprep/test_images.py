@@ -1,3 +1,5 @@
+import pathlib
+
 import djvu.decode
 from PIL import Image, ImageChops, ImageStat
 
@@ -18,13 +20,12 @@ def calculate_image_diff_score(a: Image.Image, b: Image.Image) -> float:
     return max(stat.rms) / 256  # The ImageStat module uses 256 bins
 
 
-def test_process_djvu_page_bitonal() -> None:
+def test_process_djvu_page_bitonal(fixture_dir: pathlib.Path) -> None:
     document = djvu.decode.Context().new_document(
-        djvu.decode.FileURI('fixtures/lipsum_words.djvu'),
+        djvu.decode.FileURI(fixture_dir / 'lipsum_words.djvu'),
     )
     document.decoding_job.wait()
-
-    fixture = Image.open('fixtures/lipsum_01.png')
+    fixture = Image.open(fixture_dir / 'lipsum_01.png')
     result = process_djvu_page(document.pages[0], mode=ImageMode.INFER, i=0)
 
     page_decode_job = document.pages[0].decode()

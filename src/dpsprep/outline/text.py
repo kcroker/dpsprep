@@ -178,7 +178,6 @@ class TextDrawVisitor(SExpressionVisitor):
         if len(node.value) == 0:
             logger.debug('Ignoring empty string expression.')
         else:
-            print(node.value)
             logger.debug(f'Ignoring unrecognized but nonempty string expression {node.value}.')
 
 

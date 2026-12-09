@@ -11,9 +11,9 @@ def remove_whitespace(src: str) -> str:
     return src.translate({ord(c): None for c in string.whitespace})
 
 
-def test_extract_djvu_page_text_words() -> None:
+def test_extract_djvu_page_text_words(fixture_dir: pathlib.Path) -> None:
     document = djvu.decode.Context().new_document(
-        djvu.decode.FileURI('fixtures/lipsum_words.djvu'),
+        djvu.decode.FileURI(fixture_dir / 'lipsum_words.djvu'),
     )
     document.decoding_job.wait()
 
@@ -23,14 +23,14 @@ def test_extract_djvu_page_text_words() -> None:
 
     assert djvu_text is not None
 
-    source_pdf_text = pathlib.Path('fixtures/lipsum_01.txt').read_text(encoding='utf-8')
+    source_pdf_text = fixture_dir.joinpath('lipsum_01.txt').read_text(encoding='utf-8')
 
     assert remove_whitespace(djvu_text) == remove_whitespace(source_pdf_text)
 
 
-def test_extract_djvu_page_text_lines() -> None:
+def test_extract_djvu_page_text_lines(fixture_dir: pathlib.Path) -> None:
     document = djvu.decode.Context().new_document(
-        djvu.decode.FileURI('fixtures/lipsum_lines.djvu'),
+        djvu.decode.FileURI(fixture_dir / 'lipsum_lines.djvu'),
     )
     document.decoding_job.wait()
 
@@ -40,14 +40,14 @@ def test_extract_djvu_page_text_lines() -> None:
 
     assert djvu_text is not None
 
-    source_pdf_text = pathlib.Path('fixtures/lipsum_01.txt').read_text(encoding='utf-8')
+    source_pdf_text = fixture_dir.joinpath('lipsum_01.txt').read_text(encoding='utf-8')
 
     assert remove_whitespace(djvu_text) == remove_whitespace(source_pdf_text)
 
 
-def test_invalid_utf8() -> None:
+def test_invalid_utf8(fixture_dir: pathlib.Path) -> None:
     document = djvu.decode.Context().new_document(
-        djvu.decode.FileURI('fixtures/lipsum_words_invalid.djvu'),
+        djvu.decode.FileURI(fixture_dir / 'lipsum_words_invalid.djvu'),
     )
     document.decoding_job.wait()
 

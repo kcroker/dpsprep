@@ -19,7 +19,7 @@ from helpers.testing import DpsPrepRunner, is_ocrmypdf_available
 def test_base_run(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path) -> None:
     result = cli_runner.invoke(fixture_dir / 'lipsum.djvu')
     assert result.exit_code == 0
-    assert cli_runner.current_dir.joinpath('lipsum_words.pdf').exists()
+    assert cli_runner.current_dir.joinpath('lipsum.pdf').exists()
 
 
 def test_missing_source(cli_runner: DpsPrepRunner) -> None:
@@ -45,17 +45,17 @@ def test_unreadable_source(cli_runner: DpsPrepRunner) -> None:
 
 
 def test_existing_destination(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path) -> None:
-    dest = cli_runner.current_dir.joinpath('lipsum_words.pdf')
+    dest = cli_runner.current_dir.joinpath('lipsum.pdf')
     dest.touch()
     timestamp = dest.stat().st_mtime
     result = cli_runner.invoke(fixture_dir / 'lipsum.djvu')
     assert result.exit_code == 2
-    assert 'File lipsum_words.pdf already exists.' in result.stderr
+    assert 'File lipsum.pdf already exists.' in result.stderr
     assert dest.stat().st_mtime == timestamp
 
 
 def test_existing_destination_overwrite(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path) -> None:
-    dest = cli_runner.current_dir.joinpath('lipsum_words.pdf')
+    dest = cli_runner.current_dir.joinpath('lipsum.pdf')
     dest.touch()
     timestamp = dest.stat().st_mtime
     result = cli_runner.invoke(fixture_dir / 'lipsum.djvu', '--overwrite')
@@ -66,7 +66,7 @@ def test_existing_destination_overwrite(cli_runner: DpsPrepRunner, fixture_dir: 
 def test_existing_destination_overwrite_bad_permissions(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path) -> None:
     # We simply let the Python errors proliferate in such cases because wrapping them seems pointless.
     # This test verifies that an error is raised and the file is preserved as-is. There is not much else we can do.
-    dest = cli_runner.current_dir.joinpath('lipsum_words.pdf')
+    dest = cli_runner.current_dir.joinpath('lipsum.pdf')
     dest.touch()
     timestamp = dest.stat().st_mtime
     dest.chmod(0o000)
@@ -293,4 +293,4 @@ def test_optimizer(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path, mocker:
 def test_no_text(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path) -> None:
     result = cli_runner.invoke('--no-text', fixture_dir / 'lipsum.djvu')
     assert result.exit_code == 0
-    assert cli_runner.current_dir.joinpath('lipsum_words.pdf').exists()
+    assert cli_runner.current_dir.joinpath('lipsum.pdf').exists()

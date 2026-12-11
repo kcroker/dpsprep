@@ -12,7 +12,7 @@ license = "GPL-3.0-or-later AND CC0-1.0"
 license-files = ["LICENSES/GPL-3.0-or-later.txt", "LICENSES/CC0-1.0.txt"]
 
 dependencies = [
-  "click (>=8)",
+  "click (>=8.3)",
   "djvulibre-python (>=0.9.3)",
   "fpdf2 (>=2.8.6)",
   "pdfrw (>=0.4)",
@@ -114,17 +114,14 @@ data = { data = "dist/data" }
 env_list = ["lint", "typing", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
 [tool.tox.env_run_base]
-runner = "uv-venv-lock-runner"
 dependency_groups = ["test"]
 commands = [["pytest"]]
 
 [tool.tox.env.lint]
-runner = "uv-venv-lock-runner"
 dependency_groups = ["lint"]
 commands = [["ruff", "check"]]
 
 [tool.tox.env.typing]
-runner = "uv-venv-lock-runner"
 dependency_groups = ["typing"]
 commands = [["mypy", "--package", "dpsprep"]]
 set_env = {"MYPYPATH"="src"}

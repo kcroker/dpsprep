@@ -58,7 +58,7 @@ class SubprocessPageProcessor:
     # ruff: ignore[complex-structure]
     def process(self) -> None:
         worker = SubprocessWorker(self.options, self.child_conn)
-        counter = PageCounter(len(self.document.pages))
+        counter = PageCounter(len(self.document.pages), text_default=self.options.no_text)
 
         rich_progress = Progress()
         rich_task = rich_progress.add_task('Processing pages', total=counter.total)

@@ -6,7 +6,12 @@ class PageCounter:
     images: MutableMapping[int, bool]
     text: MutableMapping[int, bool]
 
-    def __init__(self, total: int) -> None:
+    def __init__(
+        self,
+        total: int,
+        image_default: bool = False,
+        text_default: bool = False,
+    ) -> None:
         self.total = total
-        self.images = dict.fromkeys(range(total), False)
-        self.text = dict.fromkeys(range(total), False)
+        self.images = dict.fromkeys(range(total), image_default)
+        self.text = dict.fromkeys(range(total), text_default)

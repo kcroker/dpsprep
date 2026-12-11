@@ -1,3 +1,6 @@
+import click
+
+
 class DpsPrepException(Exception):
     pass
 
@@ -11,6 +14,10 @@ class DpsPrepParseError(DpsPrepError):
 
 
 class DpsPrepConfigError(DpsPrepError):
+    pass
+
+
+class DpsPrepCliError(DpsPrepError, click.UsageError):
     pass
 
 

@@ -77,6 +77,7 @@ def perform_ocr(options: DpsPrepOptions) -> bool:
             output_file=options.workdir.combined_pdf_path,
             **options.ocr_options or {},
         )
+        logger.debug('OCRmyPDF finished.')
     except Exception:
         logger.exception('OCRmyPDF failed.')
         shutil.copy(

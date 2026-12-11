@@ -33,17 +33,20 @@ def tmp_dir_config() -> Iterable[DpsPrepDirectoryConfig]:
     tmp_path = pathlib.Path(tempfile.mkdtemp(prefix='dpsprep_test_'))
     dir_config = DpsPrepDirectoryConfig(
         current=tmp_path / 'current',
-        persistent_tmp=tmp_path / 'persistent_tmp',
+        persistent_tmp_root=tmp_path / 'persistent_tmp',
     )
 
     dir_config.current.mkdir()
-    dir_config.persistent_tmp.mkdir()
+    dir_config.persistent_tmp_root.mkdir()
 
     try:
         yield dir_config
     finally:
-        chmod_and_rmdir(dir_config.current)
-        chmod_and_rmdir(dir_config.persistent_tmp)
+        if dir_config.current.exists():
+            chmod_and_rmdir(dir_config.current)
+
+        if dir_config.persistent_tmp_root.exists():
+            chmod_and_rmdir(dir_config.persistent_tmp_root)
 
 
 @pytest.fixture

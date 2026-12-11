@@ -21,7 +21,8 @@ def process_page_bg(options: DpsPrepOptions, document: djvu.decode.Document, i: 
         if is_valid_pdf(options.workdir.get_page_pdf_path(i)):
             logger.debug(f'Image data from page {page_number} already processed.')
             return
-        logger.debug(f'Invalid page generated for {page_number}, regenerating.')
+
+        logger.debug(f'Invalid page generated for page {page_number}, regenerating.')
     else:
         logger.debug(f'Processing image data from page {page_number}.')
 
@@ -53,15 +54,19 @@ def process_text(
     document: djvu.decode.Document,
     tracker: TextExtractionTracker | None = None,
 ) -> None:
+
     if options.workdir.text_layer_pdf_path.exists():
-        logger.info('Text data already processed.')
+        if is_valid_pdf(options.workdir.text_layer_pdf_path):
+            logger.info('Text data already processed.')
 
-        if tracker:
-            tracker.mark_all_pages_as_processed()
+            if tracker:
+                tracker.mark_all_pages_as_processed()
 
-        return
+            return
 
-    logger.debug('Processing text data.')
+        logger.debug('Invalid text data generated.')
+    else:
+        logger.debug('Processing text data.')
 
     start_time = time()
     fpdf = extract_text_as_fpdf(document, options, tracker)

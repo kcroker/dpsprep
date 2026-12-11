@@ -9,7 +9,7 @@ on:
 
 jobs:
   publish:
-    runs-on:  ubuntu-slim
+    runs-on: ubuntu-26.04
 
     environment:
       name: pypi

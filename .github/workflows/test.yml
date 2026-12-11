@@ -13,15 +13,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-slim
+          - os: ubuntu-26.04
             python: 3.11
-          - os: ubuntu-slim
+          - os: ubuntu-26.04
             python: 3.12
-          - os: ubuntu-slim
+          - os: ubuntu-26.04
             python: 3.13
-          - os: ubuntu-slim
+          - os: ubuntu-26.04
             python: 3.14
-          - os: ubuntu-slim
+          - os: ubuntu-26.04
             python: 3.15
           - os: macos-26
             python: 3.14
@@ -31,7 +31,7 @@ jobs:
     steps:
     - uses: actions/checkout@v6
     - name: Install prerequisites on Ubuntu
-      if: matrix.os == 'ubuntu-slim'
+      if: matrix.os == 'ubuntu-26.04'
       run: |
         sudo apt update
         sudo apt install --yes libdjvulibre21 libdjvulibre-dev

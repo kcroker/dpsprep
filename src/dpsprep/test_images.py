@@ -22,7 +22,7 @@ def calculate_image_diff_score(a: Image.Image, b: Image.Image) -> float:
 
 def test_process_djvu_page_bitonal(fixture_dir: pathlib.Path) -> None:
     document = djvu.decode.Context().new_document(
-        djvu.decode.FileURI(fixture_dir / 'lipsum_words.djvu'),
+        djvu.decode.FileURI(fixture_dir / 'lipsum.djvu'),
     )
     document.decoding_job.wait()
     fixture = Image.open(fixture_dir / 'lipsum_01.png')

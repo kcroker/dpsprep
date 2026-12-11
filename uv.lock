@@ -445,7 +445,7 @@ typing = [
 
 [package.metadata]
 requires-dist = [
-    { name = "click", specifier = ">=8" },
+    { name = "click", specifier = ">=8.3" },
     { name = "djvulibre-python", specifier = ">=0.9.3" },
     { name = "dpsprep", extras = ["ocr"], marker = "extra == 'all'", specifier = ">=0.0.0" },
     { name = "dpsprep", extras = ["ocr"], marker = "extra == 'compress'", specifier = ">=0.0.0" },

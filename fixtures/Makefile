@@ -1,6 +1,6 @@
 .PHONY: all clean
 
-all: lipsum.pdf lipsum_01.txt lipsum_01.png lipsum_lines.djvu lipsum_words.djvu lipsum_words_invalid.djvu
+all: lipsum.pdf lipsum_01.txt lipsum_01.png lipsum.djvu lipsum_lines.djvu lipsum_words.djvu lipsum_words_invalid.djvu
 
 clean:
 	rm --force *.djvu *.pdf *.png *.txt
@@ -15,6 +15,9 @@ clean:
 %_01.png: %.pdf
 	gs -sDEVICE=pngmono -r600 -dLastPage=1 -o $*_01.png $*.pdf
 	oxipng $*_01.png
+
+%.djvu: %.pdf
+	djvudigital --dpi=600 $*.pdf
 
 %_words.djvu: %.pdf
 	djvudigital --dpi=600 --words $*.pdf

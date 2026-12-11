@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.8.4 - 2026-12-11
+
+* Fix --no-text blocking the process.
+
+  See <https://github.com/kcroker/dpsprep/issues/65>
+
+* Handle some edge cases related to permissions and invalid files.
+
 ## 2.8.3 - 2026-08-12
 
 * Fix incompatibility with OCRmyPDF >= 0.17.10.

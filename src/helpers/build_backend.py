@@ -1,4 +1,4 @@
-# ruff: file-ignore[unused-function-argument]
+# ruff: file-ignore[unused-function-parameter]
 
 """This is a PEP-517 in-tree build backend that solves a chicken-and-egg problem.
 

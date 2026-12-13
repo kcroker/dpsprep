@@ -26,7 +26,7 @@ def run_ocrmypdf_optimizer(options: DpsPrepOptions) -> bool:
         from ocrmypdf.optimize import ObjectStreamMode, PdfContext, optimize
         from ocrmypdf.pdfinfo import PdfInfo
     except ImportError:
-        # ruff: ignore[error-instead-of-exception]
+        # ruff: ignore[logging-error-instead-of-exception]
         logger.error('Cannot import OCRmyPDF. No optimizations will be performed on the output file.')
         return False
 
@@ -67,7 +67,7 @@ def perform_ocr(options: DpsPrepOptions) -> bool:
     try:
         from ocrmypdf import api
     except ImportError:
-        # ruff: ignore[error-instead-of-exception]
+        # ruff: ignore[logging-error-instead-of-exception]
         logger.error('Cannot import OCRmyPDF. No OCR will be performed on the output file.')
         return False
 

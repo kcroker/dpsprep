@@ -1,4 +1,4 @@
-# ruff: file-ignore[no-self-use]
+# ruff: file-ignore[unused-self]
 
 import logging
 from typing import Generic, TypeVar
@@ -24,7 +24,7 @@ class SExpressionVisitor(Generic[R]):
         logger.warning("Don't know how to visit a plain ListExpression.")
         return None
 
-    # ruff: ignore[unused-method-argument]
+    # ruff: ignore[unused-method-parameter]
     def visit_other(self, node: djvu.sexpr.Expression, **kwargs: T) -> R | None:
         logger.warning(f"Don't know how to visit S-expression type {type(node)!r}.")
         return None

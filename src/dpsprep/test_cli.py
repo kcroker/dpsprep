@@ -209,12 +209,12 @@ def test_socr(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path, mocker: Mock
 
     # This is an imitation of the OCRmyPDF API only useful for this particular test
     def mock_ocr_impl(
-    # ruff: disable[unused-function-argument]
+    # ruff: disable[unused-function-parameter]
         input_file_or_options: pathlib.Path,
         output_file: pathlib.Path,
         languages: Iterable[str] | None = None,
         **options: Any,  # ruff: ignore[any-type]
-    # ruff: enable[unused-function-argument]
+    # ruff: enable[unused-function-parameter]
     ) -> ocrmypdf.exceptions.ExitCode:
         shutil.copy(
             input_file_or_options,
@@ -240,12 +240,12 @@ def test_socr_failure(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path, mock
 
     # This is an imitation of the OCRmyPDF API only useful for this particular test
     def mock_ocr_impl(
-    # ruff: disable[unused-function-argument]
+    # ruff: disable[unused-function-parameter]
         input_file_or_options: pathlib.Path,
         output_file: pathlib.Path,
         languages: Iterable[str] | None = None,
         **options: Any,  # ruff: ignore[any-type]
-    # ruff: enable[unused-function-argument]
+    # ruff: enable[unused-function-parameter]
     ) -> ocrmypdf.exceptions.ExitCode:
         raise ValueError('57 is not prime')
 
@@ -264,13 +264,13 @@ def test_optimizer(cli_runner: DpsPrepRunner, fixture_dir: pathlib.Path, mocker:
 
     # This is an imitation of the OCRmyPDF API only useful for this particular test
     def mock_optimize_impl(
-    # ruff: disable[unused-function-argument]
+    # ruff: disable[unused-function-parameter]
         input_file: pathlib.Path,
         output_file: pathlib.Path,
         context: ocrmypdf.optimize.PdfContext,
         save_settings: dict[str, Any],
         executor: ocrmypdf.optimize.Executor = ocrmypdf.optimize.DEFAULT_EXECUTOR,
-    # ruff: enable[unused-function-argument]
+    # ruff: enable[unused-function-parameter]
     ) -> pathlib.Path:
         shutil.copy(
             input_file,

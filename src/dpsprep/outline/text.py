@@ -1,4 +1,4 @@
-# ruff: file-ignore[no-self-use, unused-unpacked-variable]
+# ruff: file-ignore[unused-self, unused-unpacked-variable]
 
 import importlib
 import logging
@@ -58,7 +58,7 @@ class TextExtractVisitor(SExpressionVisitor[str]):
         else:
             return ''.join(self.iter_chars(string))
 
-    # ruff: ignore[unused-method-argument]
+    # ruff: ignore[unused-method-parameter]
     def visit_plain_list(self, node: djvu.sexpr.ListExpression) -> str:
         return ''
 
@@ -91,7 +91,7 @@ class TextDrawVisitor(SExpressionVisitor):
         self.dpi = dpi
         self.extractor = TextExtractVisitor()
 
-    # ruff: ignore[unused-method-argument]
+    # ruff: ignore[unused-method-parameter]
     def draw_text(self, x1: int, x2: int, y1: int, y2: int, text: str) -> None:
         page_width, page_height = self.pdf.pages[self.pdf.page].dimensions()
 

@@ -12,16 +12,16 @@ jobs:
     runs-on: ubuntu-26.04
 
     steps:
-    - uses: actions/checkout@v6
+    - name: Check out the code
+      uses: actions/checkout@v7.0.1
+
     - name: Install prerequisites on Ubuntu
       run: |
         sudo apt update
-        sudo apt install --yes libdjvulibre-dev pybind11-dev meson ninja-build python-is-python3 clang-tidy
+        sudo apt install --yes libdjvulibre21 libdjvulibre-dev
 
     - name: Setup uv
-      uses: astral-sh/setup-uv@v9.0.0
-      with:
-        python-version: 3.14
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Install Python lint and typing dependencies
       run: uv sync --frozen --group lint --group typing --no-default-groups

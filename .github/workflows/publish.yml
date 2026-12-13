@@ -19,17 +19,16 @@ jobs:
       contents: read
 
     steps:
-    - uses: actions/checkout@v6
+    - name: Check out the code
+      uses: actions/checkout@v7.0.1
+
     - name: Install prerequisites on Ubuntu
       run: |
         sudo apt update
         sudo apt install --yes libdjvulibre21 libdjvulibre-dev
 
     - name: Setup uv
-      uses: astral-sh/setup-uv@v7
-
-    - name: Install dependencies
-      run: uv sync --frozen --all-extras
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Build
       run: uv build

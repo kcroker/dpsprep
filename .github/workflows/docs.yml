@@ -10,14 +10,16 @@ jobs:
     runs-on: ubuntu-26.04
 
     steps:
-    - uses: actions/checkout@v6
+    - name: Setup uv
+      uses: astral-sh/setup-uv@v10.4.2
+
     - name: Install prerequisites on Ubuntu
       run: |
         sudo apt update
         sudo apt install --yes libdjvulibre21 libdjvulibre-dev groff
 
     - name: Setup uv
-      uses: astral-sh/setup-uv@v7
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Install dependencies
       run: uv sync --frozen --group docs --no-default-groups

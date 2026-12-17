@@ -79,7 +79,12 @@ man = [
   "click-man (>=0.5.1)",
 ]
 
+docs-lint = [
+  "rumdl (>=0.4.2)",
+]
+
 docs = [
+  { include-group = "docs-lint" },
   { include-group = "man" },
 ]
 
@@ -111,7 +116,7 @@ data = { data = "dist/data" }
 
 # tox
 [tool.tox]
-env_list = ["lint", "typing", "3.11", "3.12", "3.13", "3.14", "3.15"]
+env_list = ["lint", "typing", "docs-lint", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
 [tool.tox.env_run_base]
 dependency_groups = ["test"]
@@ -125,6 +130,10 @@ commands = [["ruff", "check"]]
 dependency_groups = ["typing"]
 commands = [["mypy", "--package", "dpsprep"]]
 set_env = {"MYPYPATH"="src"}
+
+[tool.tox.env.docs-lint]
+dependency_groups = ["docs-lint"]
+commands = [["rumdl", "check"]]
 
 # ruff
 [tool.ruff]

@@ -31,3 +31,9 @@ jobs:
 
     - name: Type-check code
       run: uv run --no-sync mypy
+
+    - name: Install Python documentation lint dependencies
+      run: uv sync --frozen --group docs-lint --no-default-groups
+
+    - name: Lint documentation
+      run: uv run rumdl check

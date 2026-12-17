@@ -419,11 +419,16 @@ dev = [
     { name = "pytest-mock" },
     { name = "ruff" },
     { name = "ruff-config-ivasilev" },
+    { name = "rumdl" },
     { name = "tox" },
     { name = "tox-uv-bare" },
 ]
 docs = [
     { name = "click-man" },
+    { name = "rumdl" },
+]
+docs-lint = [
+    { name = "rumdl" },
 ]
 lint = [
     { name = "ruff" },
@@ -468,10 +473,15 @@ dev = [
     { name = "pytest-mock", specifier = ">=3.15" },
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post3" },
+    { name = "rumdl", specifier = ">=0.4.2" },
     { name = "tox", specifier = ">=4.50" },
     { name = "tox-uv-bare", specifier = ">=1.32" },
 ]
-docs = [{ name = "click-man", specifier = ">=0.5.1" }]
+docs = [
+    { name = "click-man", specifier = ">=0.5.1" },
+    { name = "rumdl", specifier = ">=0.4.2" },
+]
+docs-lint = [{ name = "rumdl", specifier = ">=0.4.2" }]
 lint = [
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post3" },
@@ -1477,6 +1487,21 @@ wheels = [
 name = "ruff-config-ivasilev"
 version = "0.17.post3"
 source = { git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post3#1aad43f67fcd2262ec9a4d4c9d39263af93f60e9" }
+
+[[package]]
+name = "rumdl"
+version = "0.4.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/a9/5ad4fa08be0f90950113ec78ecb03953ed0b3e92cde029bab065250dcade/rumdl-0.4.2.tar.gz", hash = "sha256:554ac19f21153ecd96a686733d99bbbef498775969eaaf4faaa0c860166122c2", size = 6433501, upload-time = "2026-12-11T09:20:46.348Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/53/26/383045edb4b8d5fd18c45fbda9396b8169e701a8c9d6043240041180418b/rumdl-0.4.2-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:470e88071050add8377c9d81946d9dfdc849ee6a3fa6ac582c8c2f63bd2fe54d", size = 9494556, upload-time = "2026-12-11T09:20:37.346Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/18/65a7ec4ff6adbf837ab74729cecfb78ee31c04954c9c1a2f95d1bb693108/rumdl-0.4.2-py3-none-macosx_11_0_arm64.whl", hash = "sha256:9b9629c4c31dccc6578a6a3eb250fdb71a26cc48dcc1bbbf29288e199d8dab09", size = 8849313, upload-time = "2026-12-11T09:20:30.307Z" },
+    { url = "https://files.pythonhosted.org/packages/80/89/bb1d2152f2c5423ba4c693056bd636284343f04cc9fe4e99fb3775313df0/rumdl-0.4.2-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:710f648707165036adfbec2173bc15c9991f04ff27e44b983b6ed12828b2f9db", size = 9187756, upload-time = "2026-12-11T09:20:33.065Z" },
+    { url = "https://files.pythonhosted.org/packages/44/4c/80b5a437bef45edba6cebd667ed76302426aca407cb081ab2f2a23baa1da/rumdl-0.4.2-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:037b965a9f4c1bcedb98e469541c592e1da8138fcc7aa62bac497dc8bb5ec80a", size = 9876268, upload-time = "2026-12-11T09:20:41.761Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/89/db231348eb964d6e7d9320d7f9d2ff48eca405ffd0e57286034dae051ad2/rumdl-0.4.2-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:395a26bcfe84978c3e1d681ebf1c7f17b28a0ee1fb3a349cf8efbd50d6d1e1c5", size = 9165080, upload-time = "2026-12-11T09:20:35.191Z" },
+    { url = "https://files.pythonhosted.org/packages/da/64/1ca3f4c5a36fc24245c99a5d64a6f43d007f9f5475ce69c8039c4155e853/rumdl-0.4.2-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:efc7ebda06cde9ca6c02081923031d69e79a709ba279c386f56584ae14d0d8b4", size = 9853169, upload-time = "2026-12-11T09:20:43.959Z" },
+    { url = "https://files.pythonhosted.org/packages/82/d6/7c5231b7a4c941014a88993b7427e19521e6ec6758a7f58d1b32ccb74467/rumdl-0.4.2-py3-none-win_amd64.whl", hash = "sha256:6004a9320466812292e572ab9757af6e2dbc953b93db533cc9023ae797f2113d", size = 10162132, upload-time = "2026-12-11T09:20:39.441Z" },
+]
 
 [[package]]
 name = "tomli-w"

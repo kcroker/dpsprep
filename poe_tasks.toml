@@ -8,6 +8,7 @@ cmd = "tox"
 sequence = [
   { cmd = "ruff check $path" },
   { cmd = "mypy $path" },
+  { cmd = "rumdl check" },
 ]
 args = [
   { name = "path", positional = true, default = "" }

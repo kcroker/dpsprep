@@ -118,7 +118,7 @@ You can also build and install the project, for example via [`pipx`](https://pip
     uv build --wheel
     pipx install --include-deps dist/*.whl
 
-> [!INFO]
+> [!NOTE]
 > Building package wheels is done via a custom [in-tree backend](https://peps.python.org/pep-0517/#in-tree-build-backends) that wraps [uv-build](https://docs.astral.sh/uv/concepts/build-backend/) and additionally creates a man page by introspecting the CLI.
 
 > [!TIP]
@@ -140,6 +140,8 @@ Other tasks like linting, type checking and building the documentation are descr
 Run [`tox`](https://tox.wiki/) (via e.g. `uv run tox` or `poe run test-multienv`) to test the project in all supported environments.
 
 If you plan to submit any work, consider also updating [`CHANGELOG.md`](https://github.com/kcroker/dpsprep/blob/master/CHANGELOG.md).
+
+<!-- rumdl-disable -->
 
 ## Kevin's notes regarding the first version
 

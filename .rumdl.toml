@@ -1,0 +1,10 @@
+[global]
+disable = ["line-length"]
+include = [
+   "docs/*.md",
+   "README.md"
+]
+
+[per-file-ignores]
+# TODO: Use ignore-patterns with existing-relative-links once that is released
+"docs/**/*.md" = ["first-line-heading", "existing-relative-links"]

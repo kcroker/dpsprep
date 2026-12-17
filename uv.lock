@@ -467,14 +467,14 @@ dev = [
     { name = "pytest", specifier = ">=9.0.3" },
     { name = "pytest-mock", specifier = ">=3.15" },
     { name = "ruff", specifier = ">=0.17.7" },
-    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post1" },
+    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post2" },
     { name = "tox", specifier = ">=4.50" },
     { name = "tox-uv-bare", specifier = ">=1.32" },
 ]
 docs = [{ name = "click-man", specifier = ">=0.5.1" }]
 lint = [
     { name = "ruff", specifier = ">=0.17.7" },
-    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post1" },
+    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post2" },
 ]
 man = [{ name = "click-man", specifier = ">=0.5.1" }]
 test = [
@@ -1475,8 +1475,8 @@ wheels = [
 
 [[package]]
 name = "ruff-config-ivasilev"
-version = "0.17.post1"
-source = { git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post1#706a7c689739e1509832d086f407b6a63179627e" }
+version = "0.17.post2"
+source = { git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post2#d158fe37455ddc4890b4dafa2de842ca59ec590f" }
 
 [[package]]
 name = "tomli-w"

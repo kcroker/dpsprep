@@ -6,11 +6,12 @@
 #   https://github.com/ocrmypdf/OCRmyPDF/blob/fb006ef39f7f8842dec1976bebe4bcd5ca2e8df8/src/ocrmypdf/optimize.py#L724
 # with some simplifications for OCRmyPDF 17
 
+__lazy_modules__ = ['dpsprep.options']
+
 import logging
 import shutil
 
 from dpsprep.options import DpsPrepOptions
-
 
 logger = logging.getLogger(__name__)
 

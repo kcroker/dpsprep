@@ -1,6 +1,12 @@
+# ruff: file-ignore[typing-only-standard-library-import, typing-only-first-party-import]
+
+from __future__ import annotations
+
+__lazy_modules__ = ['dpsprep.options', 'multiprocessing.connection']
+
 import logging
 import signal
-from typing import TYPE_CHECKING
+from multiprocessing.connection import Connection
 
 import djvu.decode
 
@@ -16,18 +22,13 @@ from .message import (
     WorkerMessage,
 )
 
-
-if TYPE_CHECKING:
-    from multiprocessing.connection import Connection
-
-
 logger = logging.getLogger(__name__)
 
 
 class SubprocessWorkerLoggerHandler(logging.Handler):
-    conn: 'Connection[WorkerMessage]'
+    conn: Connection[WorkerMessage]
 
-    def __init__(self, conn: 'Connection[WorkerMessage]') -> None:
+    def __init__(self, conn: Connection[WorkerMessage]) -> None:
         super().__init__()
         self.conn = conn
 
@@ -36,9 +37,9 @@ class SubprocessWorkerLoggerHandler(logging.Handler):
 
 
 class SubprocessTextExtractionTracker(TextExtractionTracker):
-    child_conn: 'Connection[WorkerMessage]'
+    child_conn: Connection[WorkerMessage]
 
-    def __init__(self, child_conn: 'Connection[WorkerMessage]') -> None:
+    def __init__(self, child_conn: Connection[WorkerMessage]) -> None:
         self.child_conn = child_conn
 
     def mark_page_as_processed(self, page: int) -> None:
@@ -54,9 +55,9 @@ class SubprocessTextExtractionTracker(TextExtractionTracker):
 
 class SubprocessWorker:
     options: DpsPrepOptions
-    child_conn: 'Connection[WorkerMessage]'
+    child_conn: Connection[WorkerMessage]
 
-    def __init__(self, options: DpsPrepOptions, child_conn: 'Connection[WorkerMessage]') -> None:
+    def __init__(self, options: DpsPrepOptions, child_conn: Connection[WorkerMessage]) -> None:
         self.options = options
         self.child_conn = child_conn
 

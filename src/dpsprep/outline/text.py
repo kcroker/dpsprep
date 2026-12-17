@@ -1,5 +1,7 @@
 # ruff: file-ignore[unused-self, unused-unpacked-variable]
 
+__lazy_modules__ = ['collections.abc', 'dpsprep.options']
+
 import importlib
 import logging
 import unicodedata
@@ -13,7 +15,6 @@ from fpdf import FPDF
 from dpsprep.options import DpsPrepOptions
 
 from .sexpr_visitor import SExpressionVisitor
-
 
 BASE_FONT_SIZE = 10
 TAB_SIZE = 4

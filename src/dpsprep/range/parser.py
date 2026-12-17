@@ -1,8 +1,9 @@
+__lazy_modules__ = ['collections.abc']
+
 import enum
 import sys
 from collections.abc import Iterable
 from typing import Generic, TypeVar
-
 
 if sys.version_info < (3, 12):
     from typing_extensions import override
@@ -12,7 +13,6 @@ else:
 from dpsprep.exceptions import DpsPrepParseError
 
 from .range_option import RangeOption, RangeOptionGroup
-
 
 T = TypeVar('T')
 EnumT = TypeVar('EnumT', bound=enum.Enum)

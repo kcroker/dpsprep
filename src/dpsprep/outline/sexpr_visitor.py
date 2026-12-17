@@ -5,7 +5,6 @@ from typing import Generic, TypeVar
 
 import djvu.sexpr
 
-
 T = TypeVar('T')
 R = TypeVar('R')
 logger = logging.getLogger(__name__)

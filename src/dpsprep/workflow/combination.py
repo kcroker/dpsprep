@@ -1,3 +1,5 @@
+__lazy_modules__ = ['djvu.decode', 'dpsprep.options']
+
 import logging
 import shutil
 
@@ -8,7 +10,6 @@ from dpsprep.ocrmypdf_adapter import perform_ocr
 from dpsprep.options import DpsPrepOptions
 from dpsprep.outline import extract_outline_as_pdfdict
 from dpsprep.pdf import combine_pdfs_on_fs_with_text, combine_pdfs_on_fs_without_text
-
 
 logger = logging.getLogger(__name__)
 

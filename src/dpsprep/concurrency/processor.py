@@ -1,10 +1,21 @@
 # Due to some compatibility issues, we only support multiprocessing-based concurrency with explicit message passing.
 # This is discussed in the concurrency notes in the project's wiki.
 
+# ruff: file-ignore[typing-only-standard-library-import, typing-only-first-party-import, typing-only-third-party-import]
+
+from __future__ import annotations
+
+__lazy_modules__ = [
+    'djvu.decode',
+    'dpsprep.concurrency.message',
+    'dpsprep.options',
+    'multiprocessing.connection',
+]
+
 import logging
 import multiprocessing
+from multiprocessing.connection import Connection
 from multiprocessing.pool import Pool
-from typing import TYPE_CHECKING
 
 import djvu.decode
 from rich.progress import Progress, TaskID
@@ -19,15 +30,9 @@ from .message import (
     LogRecordWorkerMessage,
     TextLayerAlreadyProcessedMessage,
     TextPageProcessedMessage,
+    WorkerMessage,
 )
 from .worker import SubprocessWorker
-
-
-if TYPE_CHECKING:
-    from multiprocessing.connection import Connection
-
-    from .message import WorkerMessage
-
 
 logger = logging.getLogger(__name__)
 
@@ -36,8 +41,8 @@ class SubprocessPageProcessor:
     options: DpsPrepOptions
     document: djvu.decode.Document
 
-    parent_conn: 'Connection[WorkerMessage]'
-    child_conn: 'Connection[WorkerMessage]'
+    parent_conn: Connection[WorkerMessage]
+    child_conn: Connection[WorkerMessage]
     pool: Pool
 
     rich_progress: Progress

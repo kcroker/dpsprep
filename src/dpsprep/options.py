@@ -1,3 +1,5 @@
+__lazy_modules__ = ['dpsprep.workdir']
+
 import enum
 import json
 import os
@@ -10,7 +12,6 @@ import click
 
 from dpsprep.workdir import WorkingDirectory
 
-
 if sys.version_info < (3, 12):
     from typing_extensions import override
 else:
@@ -22,7 +23,6 @@ from dpsprep.range import (
     parse_enum_range_group,
     parse_int_range_group,
 )
-
 
 # I have implemented better JSON types elsewhere, but here there is no point to do so.
 JsonObject = Mapping[str, Any]

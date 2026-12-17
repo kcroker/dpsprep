@@ -1,3 +1,5 @@
+__lazy_modules__ = ['logging']
+
 import logging
 from dataclasses import dataclass
 

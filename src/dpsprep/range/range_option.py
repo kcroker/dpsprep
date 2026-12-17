@@ -1,7 +1,12 @@
+# ruff: file-ignore[typing-only-standard-library-import]
+
+from __future__ import annotations
+
+__lazy_modules__ = ['collections.abc']
+
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Generic, TypeVar
-
 
 T = TypeVar('T')
 
@@ -58,7 +63,7 @@ class RangeOptionGroup(Generic[T]):
 
         return None
 
-    def __or__(self, other: object) -> 'RangeOptionGroup':
+    def __or__(self, other: object) -> RangeOptionGroup:
         if not isinstance(other, RangeOptionGroup):
             return NotImplemented
 

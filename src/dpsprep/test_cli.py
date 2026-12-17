@@ -3,6 +3,8 @@
 Note: Error code 2 comes from click and is not configurable (unless we overwrite UsageError.error_code)
 """
 
+__lazy_modules__ = ['collections.abc', 'pathlib', 'pytest_mock']
+
 import pathlib
 import re
 import shutil

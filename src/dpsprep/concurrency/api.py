@@ -1,3 +1,5 @@
+__lazy_modules__ = ['djvu.decode', 'dpsprep.options']
+
 import logging
 
 import djvu.decode
@@ -6,7 +8,6 @@ from dpsprep.logging import human_readable_size
 from dpsprep.options import DpsPrepOptions
 
 from .processor import SubprocessPageProcessor
-
 
 logger = logging.getLogger(__name__)
 

@@ -1,10 +1,11 @@
+__lazy_modules__ = ['dpsprep.options']
+
 import logging
 import shutil
 
 from dpsprep.logging import human_readable_size
 from dpsprep.ocrmypdf_adapter import run_ocrmypdf_optimizer
 from dpsprep.options import DpsPrepOptions
-
 
 logger = logging.getLogger(__name__)
 

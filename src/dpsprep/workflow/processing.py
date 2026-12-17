@@ -1,3 +1,5 @@
+__lazy_modules__ = ['collections.abc', 'djvu.decode', 'dpsprep.outline.text', 'pathlib']
+
 import logging
 from time import time
 
@@ -9,7 +11,6 @@ from dpsprep.options import DEFAULT_IMAGE_MODE, DpsPrepOptions
 from dpsprep.outline import extract_text_as_fpdf
 from dpsprep.outline.text import TextExtractionTracker
 from dpsprep.pdf import is_valid_pdf
-
 
 logger = logging.getLogger(__name__)
 

@@ -8,9 +8,12 @@ which in turn requires listing them in the build-system.requires array.
 
 Since we already have the project dependencies set up, we simply inject them.
 """
+
+__lazy_modules__ = ['collections.abc']
+
 import tomllib
-from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 import uv_build
 
@@ -23,15 +26,10 @@ from uv_build import (
     prepare_metadata_for_build_wheel,
 )
 
-
-if TYPE_CHECKING:
-    from dpsprep.options import JsonObject
-
-
 from .paths import MAN_FILE, ROOT
 
 
-def get_requires_for_build_wheel(config_settings: 'JsonObject | None' = None) -> Sequence[str]:
+def get_requires_for_build_wheel(config_settings: Mapping[str, Any]) -> Sequence[str]:
     with open(ROOT / 'pyproject.toml', 'rb') as file:
         contents = tomllib.load(file)
 
@@ -40,7 +38,7 @@ def get_requires_for_build_wheel(config_settings: 'JsonObject | None' = None) ->
 
 def build_wheel(
     wheel_directory: str,
-    config_settings: 'JsonObject | None' = None,
+    config_settings: Mapping[str, Any],
     metadata_directory: str | None = None,
 ) -> str:
     # ruff: ignore[import-outside-top-level]
@@ -53,7 +51,7 @@ def build_wheel(
 # A proper fix requires uv-build to allow ignoring files for editable builds like they allow for source and wheel builds.
 def build_editable(
     wheel_directory: str,
-    config_settings: 'JsonObject | None' = None,
+    config_settings: Mapping[str, Any],
     metadata_directory: str | None = None,
 ) -> str:
     MAN_FILE.parent.mkdir(parents=True, exist_ok=True)

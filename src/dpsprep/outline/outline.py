@@ -1,10 +1,11 @@
+__lazy_modules__ = ['djvu.sexpr']
+
 import logging
 
 import djvu.sexpr
 from pdfrw import IndirectPdfDict, PdfDict, PdfName
 
 from .sexpr_visitor import SExpressionVisitor
-
 
 logger = logging.getLogger(__name__)
 

@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pathlib', 'dpsprep.options']
+
 import pathlib
 
 import pdfrw

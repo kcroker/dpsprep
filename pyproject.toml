@@ -61,7 +61,7 @@ dpsprep = "dpsprep.cli:dpsprep"
 [dependency-groups]
 lint = [
   "ruff (>=0.17.7)",
-  "ruff-config-ivasilev @ git+https://github.com/v--/ruff-config-ivasilev.git@v0.17.post2",
+  "ruff-config-ivasilev @ git+https://github.com/v--/ruff-config-ivasilev.git@v0.17.post3",
 ]
 
 typing = [

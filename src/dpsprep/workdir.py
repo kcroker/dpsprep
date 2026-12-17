@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pathlib']
+
 import pathlib
 from dataclasses import dataclass
 

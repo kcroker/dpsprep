@@ -1,3 +1,5 @@
+__lazy_modules__ = ['collections.abc']
+
 from collections.abc import MutableMapping
 
 

@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pathlib']
+
 import logging
 import pathlib
 from typing import NamedTuple
@@ -7,7 +9,6 @@ import PIL.features
 from PIL import Image, ImageOps
 
 from dpsprep.options import DpsPrepOptions, ImageMode
-
 
 logger = logging.getLogger(__name__)
 

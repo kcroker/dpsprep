@@ -7,7 +7,6 @@ import tempfile
 
 from dpsprep.workdir import WorkingDirectory
 
-
 PERSISTENT_TMP = pathlib.Path('/var/tmp')  # See the initialize_workdir documentation below.
 HASHING_BUFFER_SIZE = 64 * 1024
 logger = logging.getLogger(__name__)
